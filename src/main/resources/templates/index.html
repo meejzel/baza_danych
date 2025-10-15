@@ -1,0 +1,135 @@
+<!DOCTYPE HTML>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/thymeleaf-extras-springsecurity5">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome Page</title>
+
+    <link th:rel="stylesheet" th:href="@{/webjars/bootstrap/4.0.0-2/css/bootstrap.min.css}"/>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            color: #333;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            padding: 0;
+        }
+
+        /* Górny pasek */
+        .top-bar {
+            background: linear-gradient(to right, #6a11cb, #2575fc);
+            color: #fff;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 10;
+            position: fixed;
+            width: 100%;
+            top: 0;
+        }
+
+        .top-bar .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #fff;
+        }
+
+        .top-bar nav a {
+            color: #fff;
+            margin-left: 1rem;
+            text-decoration: none;
+            font-size: 1rem;
+        }
+
+        .top-bar nav a:hover {
+            text-decoration: underline;
+        }
+
+        /* Sekcja z obrazem */
+        .hero {
+            position: relative;
+            width: 100%;
+            height: calc(100vh - 80px - 30px);
+            background: url('/js/zarowa.jpeg') no-repeat center center;
+            background-size: cover;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+            margin-top: 0;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin: 0;
+        }
+
+
+        .content-section {
+            padding: 4rem 1.2rem;
+            text-align: justify;
+            background-color: #f9f9f9;
+            margin-top: 0;
+            margin-bottom: 0;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .content-section h2 {
+            text-align: center;
+            font-size: 2.4rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .content-section p {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            max-width: 60%;
+            margin: 0 auto;
+        }
+    </style>
+</head>
+<body>
+
+<div class="top-bar">
+    <div class="logo">PROJEKT BDBT</div>
+    <nav>
+        <a href="/">Home</a>
+        <a th:href="@{/main}">Main</a>
+        <a th:href="@{/main}" sec:authorize="isAnonymous()">Login</a>
+        <a th:inline="text" style="color:lightskyblue;" sec:authorize="isAuthenticated()">
+            <b style="text-transform:capitalize">[[${#httpServletRequest.remoteUser}]]</b>
+        </a>
+        <form method="post" th:action="@{/index}" sec:authorize="isAuthenticated()" style="display:inline;">
+            <button class="btn btn-primary btn-sm" type="submit">Logout</button>
+        </form>
+    </nav>
+</div>
+
+<div class="hero">
+    <h1>Dostawca Energii Miejskiej</h1>
+</div>
+
+<div class="content-section">
+    <h2>O naszej firmie:</h2>
+    <p>
+        "Firma" to może za dużo powiedziane, zamiast niej mamy za to widoczną tutaj aplikację, której działanie zaraz
+        zademonstrujemy , powstała ona na potrzeby wykonania drugiej części z przedmiotu BDBT przez dwójkę studentów - Mateusza Janeckiego i Miłosza Ejzel.
+
+    </p>
+</div>
+
+<script th:src="@{/webjars/jquery/jquery.min.js}"></script>
+<script th:src="@{/webjars/popper.js/umd/popper.min.js}"></script>
+<script th:src="@{/webjars/bootstrap/js/bootstrap.min.js}"></script>
+
+</body>
+</html>

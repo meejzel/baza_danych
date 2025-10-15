@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Lista Umów</title>
+
+    <link th:rel="stylesheet" th:href="@{/webjars/bootstrap/4.0.0-2/css/bootstrap.min.css}"/>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            color: #333;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .top-bar {
+            background: linear-gradient(to right, #6a11cb, #2575fc);
+            color: #fff;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .top-bar .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #fff;
+        }
+
+        .top-bar nav a {
+            color: #fff;
+            margin-left: 1rem;
+            text-decoration: none;
+            font-size: 1rem;
+        }
+
+        .top-bar nav a:hover {
+            text-decoration: underline;
+        }
+
+        .content {
+            padding: 2rem;
+            flex: 1;
+        }
+
+        .table-container {
+            margin-top: 2rem;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 0 auto;
+        }
+
+        th, td {
+            text-align: left;
+            padding: 1rem;
+            border: 1px solid #ddd;
+        }
+
+        th {
+            background-color: #f4f4f4;
+            font-weight: bold;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        tr:hover {
+            background-color: #e6f7ff;
+        }
+
+        .button-container {
+            text-align: center;
+            margin-top: 1.5rem;
+        }
+
+        .button-container .btn {
+            margin: 0.5rem;
+        }
+
+        h1 {
+            margin-bottom: 1rem;
+            font-size: 1.8rem;
+        }
+    </style>
+</head>
+
+<body>
+<div class="top-bar">
+    <div class="logo">Dostawca Energii Miejskiej - admin</div>
+    <nav>
+        <a th:href="@{/index}">Home</a>
+        <a th:href="@{/main}">Main</a>
+        <a th:inline="text" style="color:lightskyblue;">Zalogowany jako <b style="text-transform:capitalize">[[${#httpServletRequest.remoteUser}]]</b></a>
+        <form method="post" th:action="@{/index}" style="display: inline;">
+            <button class="btn btn-primary btn-sm" type="submit">Wyloguj</button>
+        </form>
+    </nav>
+</div>
+
+<div class="content">
+    <h1>Lista Umów</h1>
+    <div class="table-container">
+        <table class="table">
+            <thead>
+            <tr>
+                <th>Nr Umowy</th>
+                <th>Data Zawarcia</th>
+                <th>Data Wygaśnięcia</th>
+                <th>Kwota [PLN]</th>
+                <th>Rodzaj</th>
+                <th>Nr Klienta</th>
+                <th>Nr Pracownika</th>
+                <th>Akcje</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="umowa : ${listUmowa}">
+                <td th:text="${umowa.nrUmowy}">Nr Umowy</td>
+                <td th:text="${#dates.format(umowa.dataZawarcia, 'dd.MM.yyyy')}">Data Zawarcia</td>
+                <td th:text="${#dates.format(umowa.dataWygasniecia, 'dd.MM.yyyy')}">Data Wygaśnięcia</td>
+                <td th:text="${umowa.kwota}">Kwota</td>
+                <td th:text="${umowa.rodzajUmowy}">Rodzaj</td>
+                <td th:text="${umowa.nrKlienta}">Nr Klienta</td>
+                <td th:text="${umowa.nrPracownika}">Nr Pracownika</td>
+                <td>
+                    <a th:href="@{'/editUmowy/' + ${umowa.nrUmowy}}" class="btn btn-primary btn-sm">Edytuj</a>
+                    <a th:href="@{'/deleteUmowy/' + ${umowa.nrUmowy}}" class="btn btn-danger btn-sm"
+                       onclick="return confirm('Czy na pewno chcesz usunąć tę umowę? Nie da się cofnąć tej operacji.')">Usuń</a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="button-container">
+        <a href="/newUmowy" class="btn btn-success">Zapisz nową umowę</a>
+        <button class="btn btn-secondary" onclick="location.href='/main_admin/'">Wróć</button>
+    </div>
+</div>
+
+<script th:src="@{/webjars/jquery/jquery.min.js}"></script>
+<script th:src="@{/webjars/popper.js/umd/popper.min.js}"></script>
+<script th:src="@{/webjars/bootstrap/js/bootstrap.min.js}"></script>
+</body>
+</html>

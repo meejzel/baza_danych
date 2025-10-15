@@ -1,0 +1,135 @@
+<!DOCTYPE HTML>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Main User Page</title>
+
+    <link th:rel="stylesheet" th:href="@{/webjars/bootstrap/4.0.0-2/css/bootstrap.min.css}"/>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            color: #333;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .top-bar {
+            background: linear-gradient(to right, #6a11cb, #2575fc);
+            color: #fff;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .top-bar .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #fff;
+        }
+
+        .top-bar nav a {
+            color: #fff;
+            margin-left: 1rem;
+            text-decoration: none;
+            font-size: 1rem;
+        }
+
+        .top-bar nav a:hover {
+            text-decoration: underline;
+        }
+
+        .content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            flex: 1;
+            padding: 2rem;
+        }
+
+        .welcome {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .icon-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        .icon {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            padding: 2rem;
+            background-color: #f9f9f9;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 1rem;
+            font-weight: bold;
+            color: #333;
+            cursor: pointer;
+            transition: transform 0.2s, background-color 0.2s;
+        }
+
+        .icon:hover {
+            background-color: #e6e6e6;
+            transform: translateY(-5px);
+        }
+
+        .wide-icon {
+            grid-column: span 2;
+        }
+
+        .logout {
+            margin-top: 2rem;
+        }
+    </style>
+</head>
+<body>
+
+<div class="top-bar">
+    <div class="logo">Dostawca Energii Miejskiej</div>
+    <nav>
+        <a th:href="@{/index}">Home</a>
+        <a th:href="@{/main}">Main</a>
+        <a th:inline="text" style="color:lightskyblue;">Logged in as <b style="text-transform:capitalize">[[${#httpServletRequest.remoteUser}]]</b></a>
+    </nav>
+</div>
+
+<div class="content">
+    <div class="welcome">
+        Witaj, użytkowniku <span style="color:lightskyblue; text-transform:capitalize"><b>[[${#httpServletRequest.remoteUser}]]</b></span>!
+    </div>
+    <div class="icon-grid">
+        <div class="icon" onclick="location.href='/licznikiUser/'">Moje liczniki</div>
+        <div class="icon" onclick="location.href='/umowyUser/'">Moje umowy</div>
+        <div class="icon wide-icon" onclick="location.href='/editKlientUser/'">Edytuj swoje dane</div>
+    </div>
+    <form method="post" th:action="@{/index}" class="logout">
+        <button class="btn btn-primary" type="submit">Logout</button>
+    </form>
+</div>
+
+<div th:if="${errorMessage}" class="alert alert-danger" role="alert">
+    <p th:text="${errorMessage}"></p>
+</div>
+<div th:if="${successMessage}" class="alert alert-success" role="alert">
+    <p th:text="${successMessage}"></p>
+</div>
+
+<script th:src="@{/webjars/jquery/jquery.min.js}"></script>
+<script th:src="@{/webjars/popper.js/umd/popper.min.js}"></script>
+<script th:src="@{/webjars/bootstrap/js/bootstrap.min.js}"></script>
+
+</body>
+</html>

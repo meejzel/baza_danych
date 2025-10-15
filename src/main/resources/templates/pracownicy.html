@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Lista Pracowników</title>
+
+    <link th:rel="stylesheet" th:href="@{/webjars/bootstrap/4.0.0-2/css/bootstrap.min.css}"/>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            color: #333;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .top-bar {
+            background: linear-gradient(to right, #6a11cb, #2575fc);
+            color: #fff;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .top-bar .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #fff;
+        }
+
+        .top-bar nav a {
+            color: #fff;
+            margin-left: 1rem;
+            text-decoration: none;
+            font-size: 1rem;
+        }
+
+        .top-bar nav a:hover {
+            text-decoration: underline;
+        }
+
+        .content {
+            padding: 2rem;
+            flex: 1;
+        }
+
+        .table-container {
+            margin-top: 2rem;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 0 auto;
+        }
+
+        th, td {
+            text-align: left;
+            padding: 1rem;
+            border: 1px solid #ddd;
+        }
+
+        th {
+            background-color: #f4f4f4;
+            font-weight: bold;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        tr:hover {
+            background-color: #e6f7ff;
+        }
+
+        .button-container {
+            text-align: center;
+            margin-top: 1.5rem;
+        }
+
+        .button-container .btn {
+            margin: 0.5rem;
+        }
+    </style>
+</head>
+
+<body>
+<div class="top-bar">
+    <div class="logo">Dostawca Energii Miejskiej - admin</div>
+    <nav>
+        <a th:href="@{/index}">Home</a>
+        <a th:href="@{/main}">Main</a>
+        <a th:inline="text" style="color:lightskyblue;">Zalogowany jako <b style="text-transform:capitalize">[[${#httpServletRequest.remoteUser}]]</b></a>
+        <form method="post" th:action="@{/index}" style="display: inline;">
+            <button class="btn btn-primary btn-sm" type="submit">Wyloguj</button>
+        </form>
+    </nav>
+</div>
+
+<div class="content">
+    <h1>Lista Pracowników</h1>
+    <div class="table-container">
+        <table class="table">
+            <thead>
+            <tr>
+                <th>Nr Pracownika</th>
+                <th>Imię</th>
+                <th>Nazwisko</th>
+                <th>Data Urodzenia</th>
+                <th>PESEL</th>
+                <th>Uwagi</th>
+                <th>Akcje</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="pracownik : ${listPracownik}">
+                <td th:text="${pracownik.nrPracownika}">Nr Pracownika</td>
+                <td th:text="${pracownik.imie}">Imię</td>
+                <td th:text="${pracownik.nazwisko}">Nazwisko</td>
+                <td th:text="${#dates.format(pracownik.dataUrodzenia, 'dd.MM.yyyy')}">Data Urodzenia</td>
+                <td th:text="${pracownik.pesel}">PESEL</td>
+                <td th:text="${pracownik.uwagi}">Uwagi</td>
+                <td>
+                    <a th:href="@{'/editPracownicy/' + ${pracownik.nrPracownika}}" class="btn btn-primary btn-sm">Edytuj</a>
+                    <a th:href="@{'/deletePracownicy/' + ${pracownik.nrPracownika}}" class="btn btn-danger btn-sm"
+                       onclick="return confirm('Czy na pewno chcesz usunąć dane tego pracownika? Nie da się cofnąć tej operacji')">Usuń</a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="button-container">
+        <a href="/newPracownicy" class="btn btn-success">Dodaj nowego pracownika</a>
+        <button class="btn btn-secondary" onclick="location.href='/main_admin/'">Wróć</button>
+    </div>
+</div>
+
+<script th:src="@{/webjars/jquery/jquery.min.js}"></script>
+<script th:src="@{/webjars/popper.js/umd/popper.min.js}"></script>
+<script th:src="@{/webjars/bootstrap/js/bootstrap.min.js}"></script>
+</body>
+</html>
